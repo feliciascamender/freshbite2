@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+POPUP: TAMBAH CUSTOMER
+Form untuk input data customer baru
+-->
+
+<VBox xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1"
+      stylesheets="@../css/dark-theme.css"
+      styleClass="root"
+      fx:controller= "controller.AddCustomerController"
+      spacing="15"
+      prefWidth="500"
+      prefHeight="550"
+      style="-fx-padding: 20;">
+    
+    <!-- ============================================ -->
+    <!-- HEADER -->
+    <!-- ============================================ -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="➕ Tambah Customer Baru" 
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #FF1493;"/>
+    </HBox>
+    
+    <Separator/>
+    
+    <!-- ============================================ -->
+    <!-- FORM FIELDS -->
+    <!-- ============================================ -->
+    <ScrollPane fitToWidth="true" 
+                styleClass="scroll-pane"
+                VBox.vgrow="ALWAYS"
+                style="-fx-background-color: transparent;">
+        
+        <VBox spacing="15" style="-fx-padding: 5;">
+            
+            <!-- Nama Customer -->
+            <VBox spacing="5">
+                <Label text="Nama Customer *" 
+                       style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                <TextField fx:id="nameField" 
+                          promptText="Masukkan nama lengkap customer"
+                          styleClass="text-field"/>
+                <Label fx:id="nameErrorLabel" 
+                       text="" 
+                       style="-fx-text-fill: #FF0000; -fx-font-size: 11px;"/>
+            </VBox>
+            
+            <!-- Alamat -->
+            <VBox spacing="5">
+                <Label text="Alamat Lengkap *" 
+                       style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                <TextArea fx:id="addressArea" 
+                         promptText="Masukkan alamat lengkap untuk pengiriman"
+                         styleClass="text-area"
+                         prefRowCount="3"
+                         wrapText="true"/>
+                <Label fx:id="addressErrorLabel" 
+                       text="" 
+                       style="-fx-text-fill: #FF0000; -fx-font-size: 11px;"/>
+            </VBox>
+            
+            <!-- No. HP -->
+            <VBox spacing="5">
+                <Label text="No. HP / WhatsApp" 
+                       style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                <TextField fx:id="phoneField" 
+                          promptText="Contoh: 081234567890"
+                          styleClass="text-field"/>
+                <Label text="Format: 08xxxxxxxxxx (opsional)" 
+                       style="-fx-text-fill: #888; -fx-font-size: 10px;"/>
+            </VBox>
+            
+            <Separator/>
+            
+            <!-- Status Pembayaran -->
+            <VBox spacing="5">
+                <Label text="Status Pembayaran *" 
+                       style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                
+                <HBox spacing="20">
+                    <RadioButton fx:id="dpRadio" 
+                                text="DP (Down Payment)" 
+                                selected="true"
+                                style="-fx-text-fill: white;"/>
+                    <RadioButton fx:id="lunasRadio" 
+                                text="Lunas" 
+                                style="-fx-text-fill: white;"/>
+                </HBox>
+                
+                <Label text="DP = Pembayaran sebagian | Lunas = Pembayaran penuh" 
+                       style="-fx-text-fill: #888; -fx-font-size: 10px;"/>
+            </VBox>
+            
+            <!-- Jumlah Pembayaran -->
+            <VBox spacing="5">
+                <Label text="Jumlah Pembayaran (Rp) *" 
+                       style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Rp" 
+                           style="-fx-font-size: 14px; -fx-text-fill: #ccc;"/>
+                    <TextField fx:id="amountField" 
+                              promptText="0"
+                              styleClass="text-field"
+                              HBox.hgrow="ALWAYS"/>
+                </HBox>
+                
+                <Label fx:id="amountErrorLabel" 
+                       text="" 
+                       style="-fx-text-fill: #FF0000; -fx-font-size: 11px;"/>
+                
+                <Label text="Masukkan angka tanpa titik/koma (Contoh: 500000)" 
+                       style="-fx-text-fill: #888; -fx-font-size: 10px;"/>
+            </VBox>
+            
+            <Separator/>
+            
+            <!-- Varian Barang (Opsional) -->
+            <VBox spacing="5">
+                <Label text="Varian Barang (Opsional)" 
+                       style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                
+                <TextField fx:id="variantField" 
+                          promptText="Contoh: Size L, Color Red, Type A"
+                          styleClass="text-field"/>
+                
+                <Label text="Anda bisa menambahkan varian nanti dari halaman detail" 
+                       style="-fx-text-fill: #888; -fx-font-size: 10px;"/>
+            </VBox>
+            
+            <!-- Jumlah / Quantity -->
+            <VBox spacing="5">
+                <Label text="Jumlah Pesanan" 
+                       style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Spinner fx:id="quantitySpinner" 
+                            initialValue="1" 
+                            min="1" 
+                            max="100"
+                            editable="true"
+                            prefWidth="100"
+                            styleClass="spinner"/>
+                    <Label text="unit" 
+                           style="-fx-text-fill: #ccc;"/>
+                </HBox>
+            </VBox>
+            
+            <Separator/>
+            
+            <!-- Catatan Tambahan -->
+            <VBox spacing="5">
+                <Label text="Catatan Tambahan (Opsional)" 
+                       style="-fx-font-weight: bold; -fx-text-fill: white;"/>
+                
+                <TextArea fx:id="notesArea" 
+                         promptText="Catatan khusus untuk pesanan ini..."
+                         styleClass="text-area"
+                         prefRowCount="2"
+                         wrapText="true"/>
+            </VBox>
+            
+        </VBox>
+        
+    </ScrollPane>
+    
+    <!-- ============================================ -->
+    <!-- BUTTON ACTIONS -->
+    <!-- ============================================ -->
+    <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+        
+        <Button fx:id="cancelButton" 
+                text="✖ Batal" 
+                styleClass="btn-secondary"
+                prefWidth="120"
+                onAction="#handleCancel"/>
+        
+        <Button fx:id="saveButton" 
+                text="✓ Simpan Customer" 
+                styleClass="btn-primary"
+                prefWidth="150"
+                onAction="#handleSave"/>
+        
+    </HBox>
+    
+    <!-- ============================================ -->
+    <!-- INFO FOOTER -->
+    <!-- ============================================ -->
+    <HBox style="-fx-background-color: #3d3d3d; -fx-padding: 10; -fx-background-radius: 5;">
+        <Label text="💡 Tip: Field dengan tanda * wajib diisi" 
+               style="-fx-text-fill: #FFD700; -fx-font-size: 11px;"/>
+    </HBox>
+    
+</VBox>

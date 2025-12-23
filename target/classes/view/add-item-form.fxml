@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.AddItemController"
+      stylesheets="@../css/dark-theme.css"
+      styleClass="root"
+      spacing="15"
+      prefWidth="600"
+      prefHeight="700"
+      style="-fx-padding: 20;">
+    
+    <!-- ============================================ -->
+    <!-- HEADER -->
+    <!-- ============================================ -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="➕ Tambah Barang Pre-Order Baru" 
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #FF1493;"/>
+    </HBox>
+    
+    <Separator/>
+    
+    <!-- ============================================ -->
+    <!-- FORM FIELDS -->
+    <!-- ============================================ -->
+    <ScrollPane fitToWidth="true" 
+                styleClass="scroll-pane"
+                VBox.vgrow="ALWAYS"
+                style="-fx-background-color: transparent;">
+        
+        <VBox spacing="15" style="-fx-padding: 5;">
+            
+            <!-- Nama Barang -->
+            <VBox spacing="5">
+                <Label text="Nama Barang *" 
+                       styleClass="form-label"/>
+                <TextField fx:id="nameField" 
+                          promptText="Contoh: BTS Map of the Soul Photobook"
+                          styleClass="text-field"/>
+                <Label fx:id="nameErrorLabel" 
+                       text="" 
+                       styleClass="error-label"/>
+            </VBox>
+            
+            <!-- Negara Asal -->
+            <VBox spacing="5">
+                <Label text="Negara Asal *" 
+                       styleClass="form-label"/>
+                <ComboBox fx:id="countryCombo" 
+                         styleClass="combo-box"
+                         promptText="Pilih negara"
+                         prefWidth="99999"/>
+                <Label fx:id="countryErrorLabel" 
+                       text="" 
+                       styleClass="error-label"/>
+            </VBox>
+            
+            <!-- Nama Toko -->
+            <VBox spacing="5">
+                <Label text="Nama Toko *" 
+                       styleClass="form-label"/>
+                <TextField fx:id="storeField" 
+                          promptText="Contoh: Weverse Shop, Amazon Japan"
+                          styleClass="text-field"/>
+                <Label fx:id="storeErrorLabel" 
+                       text="" 
+                       styleClass="error-label"/>
+            </VBox>
+            
+            <Separator/>
+            
+            <!-- Tanggal Open -->
+            <VBox spacing="5">
+                <Label text="Tanggal Buka Pre-Order *" 
+                       styleClass="form-label"/>
+                <DatePicker fx:id="openDatePicker" 
+                           styleClass="date-picker"
+                           promptText="Pilih tanggal"
+                           prefWidth="99999"/>
+                <Label fx:id="openDateErrorLabel" 
+                       text="" 
+                       styleClass="error-label"/>
+            </VBox>
+            
+            <!-- Tanggal Close -->
+            <VBox spacing="5">
+                <Label text="Tanggal Tutup Pre-Order *" 
+                       styleClass="form-label"/>
+                <DatePicker fx:id="closeDatePicker" 
+                           styleClass="date-picker"
+                           promptText="Pilih tanggal"
+                           prefWidth="99999"/>
+                <Label fx:id="closeDateErrorLabel" 
+                       text="" 
+                       styleClass="error-label"/>
+                <Label text="⚠️ Close date harus setelah open date" 
+                       style="-fx-text-fill: #888; -fx-font-size: 10px;"/>
+            </VBox>
+            
+            <Separator/>
+            
+            <!-- Harga Beli -->
+            <VBox spacing="5">
+                <Label text="Harga Beli (Purchase Price) *" 
+                       styleClass="form-label"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Rp" 
+                           style="-fx-font-size: 14px; -fx-text-fill: #ccc;"/>
+                    <TextField fx:id="purchaseField" 
+                              promptText="0"
+                              styleClass="text-field"
+                              HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <Label fx:id="purchaseErrorLabel" 
+                       text="" 
+                       styleClass="error-label"/>
+                <Label text="Harga beli dari supplier/toko luar negeri" 
+                       style="-fx-text-fill: #888; -fx-font-size: 10px;"/>
+            </VBox>
+            
+            <!-- Harga Jual -->
+            <VBox spacing="5">
+                <Label text="Harga Jual (Selling Price) *" 
+                       styleClass="form-label"/>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Rp" 
+                           style="-fx-font-size: 14px; -fx-text-fill: #ccc;"/>
+                    <TextField fx:id="sellingField" 
+                              promptText="0"
+                              styleClass="text-field"
+                              HBox.hgrow="ALWAYS"/>
+                </HBox>
+                <Label fx:id="sellingErrorLabel" 
+                       text="" 
+                       styleClass="error-label"/>
+                <Label text="Harga jual ke customer (sudah termasuk profit)" 
+                       style="-fx-text-fill: #888; -fx-font-size: 10px;"/>
+            </VBox>
+            
+            <!-- Profit Margin Display -->
+            <HBox spacing="10" alignment="CENTER_LEFT" 
+                  style="-fx-background-color: #3d3d3d; -fx-padding: 10; -fx-background-radius: 5;">
+                <Label text="💰 Estimasi Profit:" 
+                       style="-fx-text-fill: #FFD700; -fx-font-weight: bold;"/>
+                <Label fx:id="profitLabel" 
+                       text="Rp 0" 
+                       style="-fx-text-fill: #00FF00; -fx-font-weight: bold;"/>
+                <Label text="|"/>
+                <Label text="Margin:" 
+                       style="-fx-text-fill: #FFD700;"/>
+                <Label fx:id="marginLabel" 
+                       text="0%" 
+                       style="-fx-text-fill: #00FF00;"/>
+            </HBox>
+            
+        </VBox>
+        
+    </ScrollPane>
+    
+    <!-- ============================================ -->
+    <!-- BUTTON ACTIONS -->
+    <!-- ============================================ -->
+    <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+        
+        <Button fx:id="cancelButton" 
+                text="✖ Batal" 
+                styleClass="btn-secondary"
+                prefWidth="120"
+                onAction="#handleCancel"/>
+        
+        <Button fx:id="saveButton" 
+                text="✓ Simpan Item" 
+                styleClass="btn-primary"
+                prefWidth="150"
+                onAction="#handleSave"/>
+        
+    </HBox>
+    
+    <!-- ============================================ -->
+    <!-- INFO FOOTER -->
+    <!-- ============================================ -->
+    <HBox style="-fx-background-color: #3d3d3d; -fx-padding: 10; -fx-background-radius: 5;">
+        <Label text="💡 Tip: Field dengan tanda * wajib diisi. Pastikan harga jual lebih tinggi dari harga beli untuk mendapat profit!" 
+               style="-fx-text-fill: #FFD700; -fx-font-size: 11px; -fx-wrap-text: true;"/>
+    </HBox>
+    
+</VBox>

@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DetailController"
+            stylesheets="@../css/dark-theme.css"
+            styleClass="root">
+    
+    <!-- ============================================ -->
+    <!-- TOP: HEADER -->
+    <!-- ============================================ -->
+    <top>
+        <VBox styleClass="header-container">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Button text="← Back" onAction="#handleBack" styleClass="btn-secondary"/>
+                <Label fx:id="itemNameLabel" text="Item Name" styleClass="app-title"/>
+            </HBox>
+            
+            <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+                <Label fx:id="countryLabel" text="🌏 Country"/>
+                <Label fx:id="storeLabel" text="🏪 Store"/>
+                <Label fx:id="statusLabel" text="STATUS" styleClass="status-badge"/>
+            </HBox>
+            
+            <HBox spacing="30" alignment="CENTER_LEFT" style="-fx-padding: 10 0 0 0;">
+                <VBox spacing="5">
+                    <Label text="Open Date:" style="-fx-text-fill: #888; -fx-font-size: 11px;"/>
+                    <Label fx:id="openDateLabel" text="01 Jan 2025" style="-fx-font-size: 13px;"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Close Date:" style="-fx-text-fill: #888; -fx-font-size: 11px;"/>
+                    <Label fx:id="closeDateLabel" text="31 Jan 2025" style="-fx-font-size: 13px;"/>
+                </VBox>
+                <VBox spacing="5">
+                    <Label text="Days Left:" style="-fx-text-fill: #888; -fx-font-size: 11px;"/>
+                    <Label fx:id="daysLeftLabel" text="10 hari" style="-fx-font-size: 13px;"/>
+                </VBox>
+            </HBox>
+            
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+        </VBox>
+    </top>
+    
+    <!-- ============================================ -->
+    <!-- CENTER: MAIN CONTENT -->
+    <!-- ============================================ -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="scroll-pane">
+            <VBox spacing="20" style="-fx-padding: 30;">
+                
+                <!-- Statistics Section -->
+                <VBox spacing="10">
+                    <Label text="📊 Statistik" styleClass="label-title"/>
+                    
+                    <GridPane hgap="20" vgap="15">
+                        <!-- Row 1 -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Total Customers" styleClass="stat-label"/>
+                            <Label fx:id="totalCustomersLabel" text="0" styleClass="stat-value pink"/>
+                        </VBox>
+                        
+                        <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Total Quantity" styleClass="stat-label"/>
+                            <Label fx:id="totalQuantityLabel" text="0" styleClass="stat-value"/>
+                        </VBox>
+                        
+                        <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Label text="Total Revenue" styleClass="stat-label"/>
+                            <Label fx:id="totalRevenueLabel" text="Rp 0" styleClass="stat-value green"/>
+                        </VBox>
+                        
+                        <!-- Row 2 -->
+                        <VBox styleClass="stat-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="Profit" styleClass="stat-label"/>
+                            <Label fx:id="profitLabel" text="Rp 0" styleClass="stat-value"/>
+                        </VBox>
+                        
+                        <VBox styleClass="stat-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="Margin" styleClass="stat-label"/>
+                            <Label fx:id="marginLabel" text="0%" styleClass="stat-value"/>
+                        </VBox>
+                        
+                        <VBox styleClass="stat-card" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                            <Label text="Update Status" styleClass="stat-label"/>
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <ComboBox fx:id="statusComboBox" styleClass="filter-combo" prefWidth="150"/>
+                                <Button text="Update" onAction="#handleUpdateStatus" styleClass="btn-primary"/>
+                            </HBox>
+                        </VBox>
+                    </GridPane>
+                </VBox>
+                
+                <Separator/>
+                
+                <!-- Two Columns Layout -->
+                <HBox spacing="20" VBox.vgrow="ALWAYS">
+                    
+                    <!-- Left: Customers -->
+                    <VBox spacing="15" HBox.hgrow="ALWAYS" style="-fx-min-width: 400;">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="👥 Daftar Customer" styleClass="label-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="➕ Tambah Customer" 
+                                   onAction="#handleAddCustomer" 
+                                   styleClass="btn-primary"/>
+                        </HBox>
+                        
+                        <ScrollPane fitToWidth="true" 
+                                   styleClass="scroll-pane"
+                                   style="-fx-max-height: 500;">
+                            <VBox fx:id="customerListContainer" 
+                                  spacing="10" 
+                                  style="-fx-padding: 5;"/>
+                        </ScrollPane>
+                    </VBox>
+                    
+                    <!-- Right: Variants -->
+                    <VBox spacing="15" HBox.hgrow="ALWAYS" style="-fx-min-width: 350;">
+                        <HBox alignment="CENTER_LEFT" spacing="10">
+                            <Label text="📦 Varian Barang" styleClass="label-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button text="➕ Tambah Varian" 
+                                   onAction="#handleAddVariant" 
+                                   styleClass="btn-primary"/>
+                        </HBox>
+                        
+                        <ScrollPane fitToWidth="true" 
+                                   styleClass="scroll-pane"
+                                   style="-fx-max-height: 500;">
+                            <VBox fx:id="variantListContainer" 
+                                  spacing="10" 
+                                  style="-fx-padding: 5;"/>
+                        </ScrollPane>
+                    </VBox>
+                    
+                </HBox>
+                
+                <!-- Action Buttons -->
+                <HBox spacing="15" alignment="CENTER">
+                    <Button text="🔄 Refresh Data" 
+                           onAction="#handleRefresh" 
+                           styleClass="btn-secondary"/>
+                    <Button text="← Kembali ke Dashboard" 
+                           onAction="#handleBack" 
+                           styleClass="btn-secondary"/>
+                </HBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+</BorderPane>

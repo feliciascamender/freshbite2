@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<!--
+DASHBOARD VIEW - HALAMAN UTAMA (FIXED)
+RUBRIK UAS: ✅ JavaFX View (FXML)
+FIX: Scroll issue & consistent layout
+-->
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DashboardController"
+            stylesheets="@../css/dark-theme.css"
+            styleClass="root">
+    
+    <!-- ============================================ -->
+    <!-- TOP: HEADER & NAVIGATION (FIXED HEIGHT) -->
+    <!-- ============================================ -->
+    <top>
+        <VBox styleClass="header-container" prefHeight="180">
+            <!-- App Title -->
+            <HBox alignment="CENTER_LEFT" spacing="15" styleClass="header-title">
+                <Label text="🛍️ Resello" styleClass="app-title"/>
+                <Label text="Sistem Manajemen Pre-Order Reseller" 
+                       styleClass="app-subtitle"/>
+            </HBox>
+            
+            <!-- Navigation Menu -->
+            <HBox spacing="10" alignment="CENTER_LEFT" styleClass="nav-menu">
+                <Button text="📊 Dashboard" styleClass="nav-btn-active"/>
+                <Button text="✅ Barang Ready" onAction="#navigateToReady" styleClass="nav-btn"/>
+                <Button text="🚚 Status Pengiriman" onAction="#navigateToStatus" styleClass="nav-btn"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="➕ Tambah Item" onAction="#handleAddItem" styleClass="btn-primary"/>
+                <Button text="🔄" onAction="#handleRefresh" styleClass="btn-icon"/>
+            </HBox>
+            
+            <!-- Statistics Cards -->
+            <HBox spacing="20" styleClass="stats-container">
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Total Items" styleClass="stat-label"/>
+                    <Label fx:id="totalItemsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Active Pre-Order" styleClass="stat-label"/>
+                    <Label fx:id="activePoLabel" text="0" styleClass="stat-value stat-value-pink"/>
+                </VBox>
+                
+                <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+                    <Label text="Ready Items" styleClass="stat-label"/>
+                    <Label fx:id="readyItemsLabel" text="0" styleClass="stat-value stat-value-green"/>
+                </VBox>
+            </HBox>
+            
+            <padding>
+                <Insets top="20" right="30" bottom="15" left="30"/>
+            </padding>
+        </VBox>
+    </top>
+    
+    <!-- ============================================ -->
+    <!-- CENTER: ITEM LIST (SCROLLABLE) -->
+    <!-- ============================================ -->
+    <center>
+        <VBox spacing="15" styleClass="content-container">
+            <!-- Search & Filter Bar -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Label text="🔍" style="-fx-font-size: 18px;"/>
+                <TextField fx:id="searchField" 
+                          promptText="Cari barang, negara, atau toko..."
+                          styleClass="search-field"
+                          HBox.hgrow="ALWAYS"/>
+                
+                <Label text="Filter:"/>
+                <ComboBox fx:id="filterStatusCombo" 
+                         styleClass="filter-combo"
+                         prefWidth="150"/>
+            </HBox>
+            
+            <!-- Item List (Scrollable) - FIX: Always scrollable -->
+            <ScrollPane fitToWidth="true" 
+                       fitToHeight="true"
+                       styleClass="scroll-pane"
+                       VBox.vgrow="ALWAYS"
+                       style="-fx-background-color: transparent;">
+                <VBox fx:id="itemListContainer" 
+                      spacing="15" 
+                      styleClass="item-list-container">
+                    <!-- Item cards will be added dynamically by controller -->
+                </VBox>
+            </ScrollPane>
+            
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+        </VBox>
+    </center>
+    
+    <!-- ============================================ -->
+    <!-- BOTTOM: FOOTER (FIXED HEIGHT) -->
+    <!-- ============================================ -->
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer" minHeight="40" maxHeight="40">
+            <Label text="© 2025 Resello - Sistem Manajemen Pre-Order"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

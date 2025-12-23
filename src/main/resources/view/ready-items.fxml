@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ReadyItemsController"
+            stylesheets="@../css/dark-theme.css"
+            styleClass="root">
+    
+    <!-- ============================================ -->
+    <!-- TOP: HEADER -->
+    <!-- ============================================ -->
+    <top>
+        <VBox styleClass="header-container" prefHeight="160">
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Button text="← Dashboard" 
+                       onAction="#handleBackToDashboard" 
+                       styleClass="btn-secondary"/>
+                <Label text="✅ Barang Ready untuk Dikirim" styleClass="app-title"/>
+            </HBox>
+            
+            <HBox spacing="20" style="-fx-padding: 15 0 0 0;">
+                <VBox styleClass="stat-card">
+                    <Label text="Total Ready Items" styleClass="stat-label"/>
+                    <Label fx:id="totalReadyLabel" text="0" styleClass="stat-value green"/>
+                </VBox>
+                
+                <VBox styleClass="stat-card">
+                    <Label text="Total Customers" styleClass="stat-label"/>
+                    <Label fx:id="totalCustomersLabel" text="0" styleClass="stat-value pink"/>
+                </VBox>
+                
+                <VBox styleClass="stat-card">
+                    <Label text="Total Quantity" styleClass="stat-label"/>
+                    <Label fx:id="totalQuantityLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <Button text="🔄 Refresh" 
+                       onAction="#handleRefresh" 
+                       styleClass="btn-primary"/>
+            </HBox>
+            
+            <padding>
+                <Insets top="20" right="30" bottom="15" left="30"/>
+            </padding>
+        </VBox>
+    </top>
+    
+    <!-- ============================================ -->
+    <!-- CENTER: READY ITEMS LIST -->
+    <!-- ============================================ -->
+    <center>
+        <VBox spacing="15" styleClass="content-container">
+            <Label text="📦 Daftar Barang yang Sudah Ready" 
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #00FF00;"/>
+            
+            <Separator/>
+            
+            <ScrollPane fitToWidth="true" 
+                       styleClass="scroll-pane"
+                       VBox.vgrow="ALWAYS">
+                <VBox fx:id="itemListContainer" 
+                      spacing="15" 
+                      style="-fx-padding: 5;"/>
+            </ScrollPane>
+            
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+        </VBox>
+    </center>
+    
+    <!-- ============================================ -->
+    <!-- BOTTOM: FOOTER -->
+    <!-- ============================================ -->
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer">
+            <Label text="© 2025 Resello - Barang Ready"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>
